@@ -174,9 +174,11 @@ async function getFallbackRecommendations(
             .select('items')
             .lean();
 
-          const orderedProductIds = userOrders.flatMap(
-            (order: { items?: Array<{ productId?: mongoose.Types.ObjectId }> }) =>
-              (order.items || []).map((item) => item.productId).filter(Boolean)
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const orderedProductIds = userOrders.flatMap((order: any) =>
+            ((order.items as Array<{ productId?: mongoose.Types.ObjectId }>) || [])
+              .map((item) => item.productId)
+              .filter(Boolean)
           );
 
           if (orderedProductIds.length > 0) {
@@ -184,9 +186,10 @@ async function getFallbackRecommendations(
             const orderedProducts = await Product.find({ _id: { $in: orderedProductIds } })
               .select('categoryId')
               .lean();
-            const categoryIds = Array.from(new Set(orderedProducts.map(
-              (p: { categoryId?: mongoose.Types.ObjectId }) => p.categoryId?.toString()
-            ).filter(Boolean))) as string[];
+            const categoryIds = Array.from(new Set(
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              orderedProducts.map((p: any) => p.categoryId?.toString())
+            ).values()).filter(Boolean) as string[];
 
             if (categoryIds.length > 0) {
               // Recommend from same categories but different products

@@ -2,6 +2,9 @@
   "name": "deligo",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "./start-dev.sh",
     "dev:old": "concurrently \"npm run dev:next\" \"npm run dev:recommendation\" \"npm run dev:search\" --names \"NEXT,RECOMMEND,SEARCH\" --prefix-colors \"cyan,magenta,yellow\"",
@@ -9,14 +12,14 @@
     "dev:recommendation": "cd recommendation-server && bash -c '[ ! -d venv ] && python3 -m venv venv || true; source venv/bin/activate && pip install -r requirements-minimal.txt --quiet && python main.py'",
     "dev:search": "cd search-server && bash -c '[ ! -d venv ] && python3 -m venv venv || true; source venv/bin/activate && pip install -r requirements.txt --quiet && python main.py'",
     "dev:demand": "cd demand-server && bash -c '[ ! -d venv ] && python3 -m venv venv || true; source venv/bin/activate && pip install -r requirements.txt --quiet && python main.py'",
-    "dev:chatbot": "cd Chatbot-server && bash -c '[ ! -d venv ] && python3 -m venv venv || true; source venv/bin/activate && pip install -r requirements.txt --quiet && python main.py'",
+    "dev:chatbot": "cd Chatbot-server && bash -c '[ ! -d venv ] && python3 -m venv venv || true; source venv/bin/activate && pip install -r requirements.txt --quiet && ([ -f index/chunks.json ] || python -m scripts.ingest) && python main.py'",
     "setup:recommendation": "cd recommendation-server && bash -c 'python3 -m venv venv && source venv/bin/activate && pip install -r requirements-minimal.txt'",
     "setup:search": "cd search-server && bash -c 'python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt'",
     "setup:demand": "cd demand-server && bash -c 'python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt'",
     "setup:all": "npm run setup:recommendation && npm run setup:search && npm run setup:demand",
     "status": "./check-servers.sh",
     "stop": "./stop-dev.sh",
-    "build": "next build --turbopack",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "create-admin": "npx tsx scripts/create-admin.ts"

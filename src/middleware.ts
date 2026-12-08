@@ -22,7 +22,8 @@ export default withAuth(async function middleware(req) {
     '/api/category',
     '/api/search',           // All search endpoints should be public
     '/api/recommendations',  // ML Recommendation API
-    '/api/analytics/view'    // View tracking for recommendations
+    '/api/analytics/view',   // View tracking for recommendations
+    '/api/chat/token',       // Chat identity token (guests get a guest token)
   ];
 
   const pathname = req.nextUrl.pathname;
